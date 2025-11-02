@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials Carousel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos Gerais */
+        :root {
+            --dark-bg: #1a1a1a;
+            --card-bg: #2b2b2b;
+            --text-color: #f0f0f0;
+            --secondary-text-color: #aaaaaa;
+            --green-accent: #4CAF50;
+            --gray-star: #555;
+            --border-color: #3a3a3a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .testimonials-section {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--dark-bg);
+        }
+
+        .testimonials-section .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.2em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.2em;
+            color: var(--secondary-text-color);
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        /* Carrossel */
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 30px;
+            padding: 25px 0;
+        }
+
+        .carousel-wrapper:first-of-type {
+            margin-top: 40px;
+        }
+
+        .carousel-track {
+            display: flex;
+            white-space: nowrap;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            padding-left: 20px;
+        }
+
+        /* Animações */
+        .carousel-track.left-flow {
+            animation-name: scroll-left;
+            animation-duration: 60s;
+        }
+
+        .carousel-track.right-flow {
+            animation-name: scroll-right;
+            animation-duration: 70s;
+            direction: rtl;
+        }
+
+        @keyframes scroll-left {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        @keyframes scroll-right {
+            from { transform: translateX(-50%); }
+            to { transform: translateX(0); }
+        }
+
+        /* Máscara de gradiente */
+        .carousel-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: linear-gradient(
+                to right, 
+                var(--dark-bg) 0%, 
+                rgba(26,26,26,0) 8%, 
+                rgba(26,26,26,0) 92%, 
+                var(--dark-bg) 100%
+            );
+            z-index: 2;
+        }
+
+        /* Card de Testimonial */
+        .testimonial-card {
+            background: linear-gradient(145deg, var(--card-bg), #323232);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 35px;
+            margin-right: 25px;
+            flex-shrink: 0;
+            width: 380px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 1px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green-accent), #66BB6A);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header do Card */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .person-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid var(--green-accent);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .person-details h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--text-color);
+            margin: 0 0 5px 0;
+        }
+
+        .person-details .location {
+            font-size: 0.9em;
+            color: var(--secondary-text-color);
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            margin-left: 15px;
+        }
+
+        .star {
+            font-size: 1.3em;
+            margin-right: 3px;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .star.filled {
+            color: var(--green-accent);
+            text-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+        }
+
+        .star.empty {
+            color: var(--gray-star);
+        }
+
+        /* Título do Depoimento */
+        .testimonial-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        /* Corpo do Card */
+        .card-body {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .quote-icon {
+            width: 35px;
+            height: 35px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            opacity: 0.7;
+            filter: brightness(0) saturate(100%) invert(68%) sepia(47%) saturate(1000%) hue-rotate(88deg) brightness(118%) contrast(119%);
+        }
+
+        .testimonial-text {
+            font-size: 1em;
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Ajustes para fluxo reverso */
+        .right-flow .testimonial-card {
+            margin-left: 25px;
+            margin-right: 0;
+            direction: ltr;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5em;
+            }
+            .section-subtitle {
+                font-size: 1.1em;
+                margin-bottom: 40px;
+            }
+            .testimonial-card {
+                width: 320px;
+                margin-right: 20px;
+                padding: 30px;
+            }
+            .carousel-track.left-flow {
+                animation-duration: 45s;
+            }
+            .carousel-track.right-flow {
+                animation-duration: 55s;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2em;
+            }
+            .section-subtitle {
+                font-size: 1em;
+                margin-bottom: 30px;
+            }
+            .testimonial-card {
+                width: 280px;
+                margin-right: 15px;
+                padding: 25px;
+            }
+            .avatar {
+                width: 50px;
+                height: 50px;
+            }
+            .person-details h3 {
+                font-size: 1em;
+            }
+            .testimonial-title {
+                font-size: 1.1em;
+            }
+            .testimonial-text {
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">Voices of Our Customers</h2>
+            <p class="section-subtitle">Hear the trusted feedback from customers who have put their faith in us</p>
+
+            <!-- Carrossel Superior (Esquerda para Direita) -->
+            <div class="carousel-wrapper">
+                <div class="carousel-track left-flow" id="carousel-1">
+                    <!-- Cards serão injetados via JavaScript -->
+                </div>
+                <div class="carousel-mask"></div>
+            </div>
+
+            <!-- Carrossel Inferior (Direita para Esquerda) -->
+            <div class="carousel-wrapper">
+                <div class="carousel-track right-flow" id="carousel-2">
+                    <!-- Cards serão injetados via JavaScript -->
+                </div>
+                <div class="carousel-mask"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Dados dos Depoimentos
+        const testimonialsData = {
+            carousel1: [
+                {
+                    title: "Exceptional Service Quality",
+                    text: "I've tried many platforms, but UI Wiki stands out for its attention to detail and clean aesthetics. The customer support is phenomenal and they really care about user experience.",
+                    name: "John Walker",
+                    location: "New York, USA",
+                    avatar: "https://i.pravatar.cc/150?img=1",
+                    rating: 5
+                },
+                {
+                    title: "Game-Changing Platform",
+                    text: "UI Wiki transformed our design process completely! The templates are modern, user-friendly, and saved us countless hours. Our productivity increased by 300%.",
+                    name: "Sarah Mitchell",
+                    location: "London, UK",
+                    avatar: "https://i.pravatar.cc/150?img=2",
+                    rating: 5
+                },
+                {
+                    title: "Perfect for Freelancers",
+                    text: "As a freelance designer, I need tools that are both powerful and easy to use. UI Wiki delivered beyond my expectations with its intuitive interface and robust features.",
+                    name: "Kevin Smith",
+                    location: "Toronto, Canada",
+                    avatar: "https://i.pravatar.cc/150?img=3",
+                    rating: 4
+                },
+                {
+                    title: "Boosted Our Campaign Results",
+                    text: "The templates provided by UI Wiki have significantly boosted our campaign's visual appeal. Our conversion rates improved by 45% after implementing their designs.",
+                    name: "Alice Johnson",
+                    location: "Sydney, Australia",
+                    avatar: "https://i.pravatar.cc/150?img=4",
+                    rating: 5
+                },
+                {
+                    title: "Developer-Friendly Solution",
+                    text: "Efficient and elegant. UI Wiki's components saved me countless hours on frontend development. The code quality is exceptional and highly customizable.",
+                    name: "Bob Williams",
+                    location: "San Francisco, USA",
+                    avatar: "https://i.pravatar.cc/150?img=5",
+                    rating: 4
+                },
+                {
+                    title: "Stunning Portfolio Results",
+                    text: "The consistent quality and sleek templates of UI Wiki helped me create a stunning portfolio website in just a day! My clients are impressed with the professional look.",
+                    name: "Emma Davis",
+                    location: "Berlin, Germany",
+                    avatar: "https://i.pravatar.cc/150?img=6",
+                    rating: 5
+                }
+            ],
+            carousel2: [
+                {
+                    title: "Visually Impressive Templates",
+                    text: "UI Wiki's grid section templates are visually impressive and easy to customize. They've elevated my project presentations to a whole new level of professionalism.",
+                    name: "Edgar Davids",
+                    location: "Amsterdam, Netherlands",
+                    avatar: "https://i.pravatar.cc/150?img=7",
+                    rating: 4
+                },
+                {
+                    title: "Outstanding Client Feedback",
+                    text: "We revamped our company website using UI Wiki, and the feedback has been overwhelmingly positive. Our bounce rate decreased by 60% and engagement skyrocketed.",
+                    name: "Ashley Cook",
+                    location: "Dublin, Ireland",
+                    avatar: "https://i.pravatar.cc/150?img=8",
+                    rating: 5
+                },
+                {
+                    title: "Smooth Prototyping Experience",
+                    text: "Our team loves the flexibility and comprehensive documentation. UI Wiki made our prototyping phase incredibly smooth and our time-to-market improved significantly.",
+                    name: "David Lee",
+                    location: "Seoul, South Korea",
+                    avatar: "https://i.pravatar.cc/150?img=9",
+                    rating: 5
+                },
+                {
+                    title: "Go-To Design Resource",
+                    text: "Stunning visuals and practical designs. UI Wiki is now my go-to resource for design elements. The quality consistency across all templates is remarkable.",
+                    name: "Emily White",
+                    location: "Paris, France",
+                    avatar: "https://i.pravatar.cc/150?img=10",
+                    rating: 4
+                },
+                {
+                    title: "Top-Notch Code Quality",
+                    text: "The responsiveness and cross-browser compatibility of UI Wiki components are top-notch. Saves so much debugging time and the performance is excellent.",
+                    name: "Michael Brown",
+                    location: "Vancouver, Canada",
+                    avatar: "https://i.pravatar.cc/150?img=11",
+                    rating: 5
+                },
+                {
+                    title: "Enhanced Client Presentations",
+                    text: "UI Wiki templates streamlined our client presentations, making them more engaging and professional. Our client satisfaction scores increased by 40%.",
+                    name: "Sophia Green",
+                    location: "Stockholm, Sweden",
+                    avatar: "https://i.pravatar.cc/150?img=12",
+                    rating: 4
+                }
+            ]
+        };
+
+        // Função para criar as estrelas
+        function createStarRating(rating) {
+            let starsHtml = '';
+            for (let i = 1; i <= 5; i++) {
+                starsHtml += `<span class="star ${i <= rating ? 'filled' : 'empty'}">★</span>`;
+            }
+            return starsHtml;
+        }
+
+        // Função para criar um card de depoimento
+        function createTestimonialCard(testimonial) {
+            return `
+                <div class="testimonial-card">
+                    <div class="card-header">
+                        <div class="person-info">
+                            <img src="${testimonial.avatar}" alt="${testimonial.name}" class="avatar">
+                            <div class="person-details">
+                                <h3>${testimonial.name}</h3>
+                                <p class="location">${testimonial.location}</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            ${createStarRating(testimonial.rating)}
+                        </div>
+                    </div>
+                    <h4 class="testimonial-title">${testimonial.title}</h4>
+                    <div class="card-body">
+                        <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,17h3l2-4V7h-6v6h3M6,17h3l2-4V7H5v6h3L6,17z"/>
+                        </svg>
+                        <p class="testimonial-text">${testimonial.text}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Função para popular um carrossel
+        function populateCarousel(carouselId, testimonials) {
+            const carousel = document.getElementById(carouselId);
+            if (!carousel) return;
+
+            // Cria os cards
+            let cardsHtml = '';
+            testimonials.forEach(testimonial => {
+                cardsHtml += createTestimonialCard(testimonial);
+            });
+
+            // Duplica o conteúdo para o loop infinito
+            carousel.innerHTML = cardsHtml + cardsHtml;
+        }
+
+        // Inicializa os carrosséis quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            populateCarousel('carousel-1', testimonialsData.carousel1);
+            populateCarousel('carousel-2', testimonialsData.carousel2);
+        });
+
+        // Pausa animação ao hover (opcional)
+        document.querySelectorAll('.carousel-track').forEach(track => {
+            track.addEventListener('mouseenter', () => {
+                track.style.animationPlayState = 'paused';
+            });
+            track.addEventListener('mouseleave', () => {
+                track.style.animationPlayState = 'running';
+            });
+        });
+    </script>
+
+</body>
+</html>
